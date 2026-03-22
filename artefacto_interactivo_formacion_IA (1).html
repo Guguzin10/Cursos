@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Artefacto interactivo · Formación IA</title>
+<style>
+:root{
+  --bg:#081224;
+  --panel:#0d1a31;
+  --text:#eef4ff;
+  --muted:#c1d2f0;
+  --line:rgba(255,255,255,.10);
+  --shadow:0 24px 60px rgba(0,0,0,.28);
+  --r:22px;
+  --navW:300px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(56,189,248,.14), transparent 25%),
+    radial-gradient(circle at 85% 15%, rgba(168,85,247,.16), transparent 24%),
+    radial-gradient(circle at 80% 90%, rgba(251,113,133,.12), transparent 22%),
+    var(--bg);
+  color:var(--text);
+}
+nav{
+  position:fixed;left:0;top:0;height:100%;width:var(--navW);
+  background:linear-gradient(180deg,#09111f,#0b1528);
+  border-right:1px solid var(--line);
+  padding:18px;
+}
+.navTitle{
+  padding:16px;border-radius:20px;background:rgba(255,255,255,.04);
+  border:1px solid var(--line);margin-bottom:14px;
+}
+.navTitle h1{font-size:1.25rem;line-height:1.2;margin:0 0 8px;font-weight:950}
+.navTitle p{margin:0;color:var(--muted);font-size:.96rem;line-height:1.45}
+.menu{display:flex;flex-direction:column;gap:12px}
+.menu button{
+  border:0;border-radius:16px;padding:15px 14px;text-align:left;font-weight:900;font-size:1rem;
+  cursor:pointer;color:#07111f;box-shadow:0 10px 24px rgba(0,0,0,.24);transition:.2s transform,.2s filter;
+}
+.menu button:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.b0{background:linear-gradient(135deg,#38bdf8,#60a5fa)}
+.b1{background:linear-gradient(135deg,#a78bfa,#f472b6)}
+.b2{background:linear-gradient(135deg,#22c55e,#4ade80)}
+.b3{background:linear-gradient(135deg,#fbbf24,#fb7185)}
+.b4{background:linear-gradient(135deg,#fb7185,#fb923c)}
+.b5{background:linear-gradient(135deg,#cbd5e1,#94a3b8)}
+.note{
+  margin-top:14px;padding:14px;border-radius:18px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);color:var(--muted);font-size:.95rem;line-height:1.45;
+}
+main{margin-left:var(--navW);padding:34px 38px 50px;}
+.section{display:none;max-width:1200px}
+.section.active{display:block}
+.hero{
+  padding:28px;border-radius:28px;background:linear-gradient(135deg, rgba(56,189,248,.16), rgba(168,85,247,.16));
+  border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:24px;
+}
+.hero h2{margin:0 0 10px;font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;font-weight:950}
+.hero p{margin:0;color:var(--muted);font-size:1.16rem;line-height:1.6;max-width:980px}
+.grid{display:grid;gap:18px}
+.two{grid-template-columns:1fr 1fr}
+.three{grid-template-columns:repeat(3,1fr)}
+.card{
+  border-radius:24px;padding:22px;border:1px solid var(--line);box-shadow:var(--shadow);
+  position:relative;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease;
+}
+.card:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 26px 70px rgba(0,0,0,.35)}
+.card::after{
+  content:"";position:absolute;top:-40%;left:-30%;width:60%;height:180%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
+  transform:rotate(18deg) translateX(-120%);transition:transform .55s ease;pointer-events:none;
+}
+.card:hover::after{transform:rotate(18deg) translateX(220%)}
+.card h3{margin:0 0 10px;font-size:1.3rem}
+.card p,.card li{font-size:1.05rem;line-height:1.6}
+.card p{margin:0;color:rgba(255,255,255,.95)}
+.card ul{margin:12px 0 0 18px;padding:0}
+.bg1{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#06101f}
+.bg2{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#14061b}
+.bg3{background:linear-gradient(135deg,#22c55e,#10b981);color:#05140d}
+.bg4{background:linear-gradient(135deg,#fbbf24,#fb7185);color:#1a0c06}
+.bg5{background:linear-gradient(135deg,#fb7185,#f97316);color:#180803}
+.bg6{background:linear-gradient(135deg,#cbd5e1,#94a3b8);color:#0b1220}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{padding:8px 12px;border-radius:999px;font-weight:900;font-size:.92rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+.banner{margin:16px 0 22px;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#f6fbff;font-size:1.05rem;line-height:1.6}
+.switchbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.switchbar button{
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);
+  border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer;
+}
+.switchbar button.active{background:linear-gradient(135deg,#38bdf8,#a78bfa);color:#07111f;border-color:transparent}
+.route{display:none}.route.active{display:block}
+.accordion{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:rgba(255,255,255,.03)}
+.accItem + .accItem{border-top:1px solid var(--line)}
+.accBtn{width:100%;background:transparent;border:0;color:var(--text);padding:16px 18px;font-size:1.06rem;font-weight:950;text-align:left;display:flex;justify-content:space-between;cursor:pointer}
+.accPanel{display:none;padding:0 18px 18px;color:var(--muted);font-size:1rem;line-height:1.6}
+.accItem.open .accPanel{display:block}
+.badge{
+  display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08);font-size:.86rem;font-weight:900;margin-bottom:10px;
+}
+.ctaRow{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.cta{display:inline-flex;align-items:center;padding:11px 14px;border-radius:14px;text-decoration:none;font-weight:950;color:#07111f;background:linear-gradient(135deg,#38bdf8,#60a5fa)}
+@media (max-width:980px){nav{position:static;width:auto;height:auto}main{margin-left:0;padding:20px}.two,.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="navTitle">
+    <h1>IA para docentes y equipos directivos</h1>
+    <p>Presentación interactiva de la formación. Visual, atractiva y dualizada para aula y centro.</p>
+  </div>
+  <div class="menu">
+    <button class="b0" onclick="showSection('inicio')">0 · Visión general</button>
+    <button class="b1" onclick="showSection('marco')">1 · IA y cointeligencia</button>
+    <button class="b2" onclick="showSection('prompts')">2 · Prompts inteligentes</button>
+    <button class="b3" onclick="showSection('aplicaciones')">3 · IA en aula y centro</button>
+    <button class="b4" onclick="showSection('taller')">4 · Taller y dualización</button>
+    <button class="b5" onclick="showSection('salida')">5 · Productos y transferencia</button>
+  </div>
+  <div class="note">
+    Navega por bloques y utiliza el selector de ruta para mostrar aplicaciones específicas para <strong>docentes</strong> o <strong>equipos directivos</strong>.
+  </div>
+</nav>
+<main>
+  <section id="inicio" class="section active">
+    <div class="hero">
+      <h2>De usar IA a integrar IA con criterio profesional</h2>
+      <p>Una sesión de 6 horas para aprender a trabajar con prompts inteligentes, cointeligencia, evaluación, trabajo colaborativo y dualización de la enseñanza, combinando práctica real y transferencia inmediata al aula y al centro.</p>
+    </div>
+    <div class="grid three">
+      <article class="card bg1"><span class="badge">ENFOQUE</span><h3>Criterio + práctica</h3><p>No se trata solo de conocer herramientas, sino de tomar mejores decisiones con IA.</p><div class="chips"><span class="chip">ético</span><span class="chip">útil</span><span class="chip">replicable</span></div></article>
+      <article class="card bg2"><span class="badge">CONTENIDO</span><h3>De Mollick al taller</h3><p>Cointeligencia, prompts, proyectos especializados, gestión, aula y trabajo colaborativo.</p><div class="chips"><span class="chip">prompts</span><span class="chip">projects</span><span class="chip">gems</span></div></article>
+      <article class="card bg3"><span class="badge">RESULTADO</span><h3>Transferencia inmediata</h3><p>Plantillas, productos, recursos dualizados y rutinas de uso profesional de la IA.</p><div class="chips"><span class="chip">aula</span><span class="chip">centro</span><span class="chip">DUA</span></div></article>
+    </div>
+  </section>
+
+  <section id="marco" class="section">
+    <div class="hero">
+      <h2>1 · IA y cointeligencia</h2>
+      <p>Comprender la IA como una forma de ampliar pensamiento, creatividad y toma de decisiones, sin renunciar al juicio profesional.</p>
+    </div>
+    <div class="grid two">
+      <article class="card bg2">
+        <h3>Concepto de cointeligencia</h3>
+        <ul>
+          <li>La IA no sustituye la inteligencia humana: la complementa.</li>
+          <li>La clave está en preguntar mejor, verificar mejor y decidir mejor.</li>
+          <li>El valor profesional sigue estando en el criterio pedagógico.</li>
+        </ul>
+      </article>
+      <article class="card bg6">
+        <h3>Preguntas clave para abrir la sesión</h3>
+        <ul>
+          <li>¿Qué tareas merece la pena delegar parcialmente a la IA?</li>
+          <li>¿Qué decisiones nunca deben automatizarse?</li>
+          <li>¿Cómo distinguir rapidez de calidad?</li>
+        </ul>
+      </article>
+    </div>
+    <div class="banner"><strong>Idea fuerza:</strong> usar IA bien no es “hacer menos”, sino dedicar más tiempo a lo que aporta valor pedagógico y organizativo.</div>
+  </section>
+
+  <section id="prompts" class="section">
+    <div class="hero">
+      <h2>2 · Prompts inteligentes</h2>
+      <p>Redactar instrucciones claras, contextualizadas y seguras para obtener respuestas realmente útiles.</p>
+    </div>
+    <div class="grid three">
+      <article class="card bg1"><h3>Estructura eficaz</h3><p>Rol + contexto + tarea + formato + criterios de calidad + restricciones.</p><div class="chips"><span class="chip">claridad</span><span class="chip">precisión</span></div></article>
+      <article class="card bg4"><h3>Depuración</h3><p>Iterar, afinar, acotar, pedir ejemplos y mejorar progresivamente el resultado.</p><div class="chips"><span class="chip">iteración</span><span class="chip">mejora</span></div></article>
+      <article class="card bg5"><h3>Protección de datos</h3><p>No introducir datos personales, anonimizar casos y revisar siempre el uso de la información.</p><div class="chips"><span class="chip">seguridad</span><span class="chip">ética</span></div></article>
+    </div>
+    <div class="accordion">
+      <div class="accItem">
+        <button class="accBtn">Ejemplo de prompt potente <span>›</span></button>
+        <div class="accPanel">Actúa como asesor pedagógico experto en LOMLOE. Diseña una tarea competencial para 5.º de Primaria sobre el cambio climático. Incluye contexto real, producto final, dos niveles de apoyo/ampliación, instrumento de evaluación y medidas DUA. Presenta la respuesta en tabla clara y lenguaje accesible.</div>
+      </div>
+      <div class="accItem">
+        <button class="accBtn">Errores habituales <span>›</span></button>
+        <div class="accPanel">Pedir “una actividad” sin contexto, no indicar etapa o materia, no definir formato de salida, no concretar criterios de calidad y aceptar respuestas sin validarlas.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="aplicaciones" class="section">
+    <div class="hero">
+      <h2>3 · Utilidades de la IA en educación</h2>
+      <p>Desde la gestión y administración hasta el diseño de propuestas didácticas y la evaluación visible.</p>
+    </div>
+    <div class="switchbar">
+      <button class="routeBtn active" data-route="docente">Ruta docente</button>
+      <button class="routeBtn" data-route="directiva">Ruta directiva</button>
+    </div>
+
+    <div id="docente" class="route active">
+      <div class="grid two">
+        <article class="card bg3">
+          <h3>Aplicaciones para el aula</h3>
+          <ul>
+            <li>Diseño de SdA, tareas competenciales y secuencias didácticas.</li>
+            <li>Generación de rúbricas, listas de cotejo y feedback.</li>
+            <li>Adaptación de materiales y dualización multinivel.</li>
+            <li>Creación de artefactos HTML, infografías y recursos visuales.</li>
+          </ul>
+        </article>
+        <article class="card bg1">
+          <h3>Aplicaciones para evaluación</h3>
+          <ul>
+            <li>Relación criterio → evidencia → instrumento.</li>
+            <li>Análisis de producciones del alumnado.</li>
+            <li>Detección de errores frecuentes y propuestas de mejora.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <div id="directiva" class="route">
+      <div class="grid two">
+        <article class="card bg2">
+          <h3>Aplicaciones para centro</h3>
+          <ul>
+            <li>Redacción de planes, protocolos, convocatorias y comunicaciones.</li>
+            <li>Síntesis de acuerdos y apoyo a la coordinación docente.</li>
+            <li>Generación de informes y propuestas de mejora.</li>
+          </ul>
+        </article>
+        <article class="card bg6">
+          <h3>Aplicaciones para liderazgo</h3>
+          <ul>
+            <li>Análisis de resultados y toma de decisiones basada en evidencias.</li>
+            <li>Trabajo colaborativo con IA en equipos y departamentos.</li>
+            <li>Uso profesional de proyectos especializados en ChatGPT o Gemini.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="taller" class="section">
+    <div class="hero">
+      <h2>4 · Taller: diseño eficiente y dualización</h2>
+      <p>Pasamos de la teoría a la producción: prompt, revisión crítica y recurso final listo para usar.</p>
+    </div>
+    <div class="grid two">
+      <article class="card bg4">
+        <h3>Secuencia de trabajo</h3>
+        <ul>
+          <li>Definir necesidad real.</li>
+          <li>Redactar prompt inicial.</li>
+          <li>Depurar y mejorar la respuesta.</li>
+          <li>Comprobar ajuste curricular y protección de datos.</li>
+          <li>Convertir el resultado en recurso publicable.</li>
+        </ul>
+      </article>
+      <article class="card bg5">
+        <h3>Dualización mediante IA</h3>
+        <ul>
+          <li>Nivel de apoyo: simplificación, andamiaje y visualización.</li>
+          <li>Nivel de ampliación: investigación, transferencia y creatividad.</li>
+          <li>Opciones DUA: representación, acción/expresión y compromiso.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="banner"><strong>Taller práctico:</strong> cada participante sale con un prompt depurado y un recurso final aplicable a su aula o a su centro.</div>
+  </section>
+
+  <section id="salida" class="section">
+    <div class="hero">
+      <h2>5 · Productos y transferencia</h2>
+      <p>La formación termina con resultados concretos, no solo con ideas inspiradoras.</p>
+    </div>
+    <div class="grid three">
+      <article class="card bg1"><h3>Prompts reutilizables</h3><p>Banco propio de prompts para redacción, currículo, evaluación y gestión.</p></article>
+      <article class="card bg3"><h3>Recursos dualizados</h3><p>Tareas, instrumentos y materiales con rutas de apoyo y ampliación.</p></article>
+      <article class="card bg2"><h3>Rutina profesional</h3><p>Método para usar IA con sentido crítico, seguridad y transferibilidad.</p></article>
+    </div>
+    <div class="ctaRow">
+      <a class="cta" href="#" onclick="showSection('prompts');return false;">Volver a prompts</a>
+      <a class="cta" href="#" onclick="showSection('aplicaciones');return false;">Ver aplicaciones</a>
+    </div>
+  </section>
+</main>
+<script>
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  const target=document.getElementById(id); if(target) target.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('.accBtn').forEach(btn=>{
+  btn.addEventListener('click',()=> btn.parentElement.classList.toggle('open'));
+});
+
+document.querySelectorAll('.routeBtn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.routeBtn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const route=btn.dataset.route;
+    document.querySelectorAll('.route').forEach(r=>r.classList.remove('active'));
+    document.getElementById(route).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
